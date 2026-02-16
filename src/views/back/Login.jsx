@@ -19,7 +19,7 @@ function Login() {
       password: "",
     },
   });
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(null);
   const [loginMessage, setLoginMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 

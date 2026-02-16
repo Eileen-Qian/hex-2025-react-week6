@@ -3,6 +3,7 @@ const API_BASE = import.meta.env.VITE_API_BASE;
 const API_PATH = import.meta.env.VITE_API_PATH;
 
 import { useEffect, useState } from "react";
+import { Oval } from "react-loader-spinner";
 
 const fetchCart = async () => {
   const res = await axios.get(`${API_BASE}/api/${API_PATH}/cart`);
@@ -11,6 +12,7 @@ const fetchCart = async () => {
 
 function Cart() {
   const [cart, setCart] = useState(null);
+  const [loadingCartId, setLoadingCartId] = useState(null);
 
   useEffect(() => {
     const init = async () => {
@@ -34,6 +36,7 @@ function Cart() {
   };
 
   const updateCartItem = async (cartId, productId, qty) => {
+    setLoadingCartId(cartId);
     try {
       await axios.put(`${API_BASE}/api/${API_PATH}/cart/${cartId}`, {
         data: { product_id: productId, qty },
@@ -41,15 +44,20 @@ function Cart() {
       getCart();
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoadingCartId(null);
     }
   };
 
   const removeCartItem = async (cartId) => {
+    setLoadingCartId(cartId);
     try {
       await axios.delete(`${API_BASE}/api/${API_PATH}/cart/${cartId}`);
       getCart();
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoadingCartId(null);
     }
   };
 
@@ -95,9 +103,20 @@ function Cart() {
                     onClick={() =>
                       updateCartItem(item.id, item.product.id, item.qty - 1)
                     }
-                    disabled={item.qty <= 1}
+                    disabled={item.qty <= 1 || loadingCartId === item.id}
                   >
-                    -
+                    {loadingCartId === item.id ? (
+                      <Oval
+                        visible={true}
+                        height="20"
+                        width="20"
+                        ariaLabel="oval-loading"
+                        wrapperStyle={{}}
+                        wrapperClass=""
+                      />
+                    ) : (
+                      "-"
+                    )}
                   </button>
                   <input
                     type="number"
@@ -111,9 +130,20 @@ function Cart() {
                     onClick={() =>
                       updateCartItem(item.id, item.product.id, item.qty + 1)
                     }
-                    disabled={item.qty >= 10}
+                    disabled={item.qty >= 10 || loadingCartId === item.id}
                   >
-                    +
+                    {loadingCartId === item.id ? (
+                      <Oval
+                        visible={true}
+                        height="20"
+                        width="20"
+                        ariaLabel="oval-loading"
+                        wrapperStyle={{}}
+                        wrapperClass=""
+                      />
+                    ) : (
+                      "+"
+                    )}
                   </button>
                 </div>
               </td>
@@ -123,7 +153,18 @@ function Cart() {
                   className="btn btn-outline-danger btn-sm"
                   onClick={() => removeCartItem(item.id)}
                 >
-                  刪除
+                  {loadingCartId === item.id ? (
+                    <Oval
+                      visible={true}
+                      height="20"
+                      width="20"
+                      ariaLabel="oval-loading"
+                      wrapperStyle={{}}
+                      wrapperClass=""
+                    />
+                  ) : (
+                    "刪除"
+                  )}
                 </button>
               </td>
             </tr>
