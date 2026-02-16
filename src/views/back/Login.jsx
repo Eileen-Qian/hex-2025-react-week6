@@ -1,25 +1,26 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import axios from "axios";
+import { useForm } from "react-hook-form";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 function Login() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    mode: "onChange",
+    defaultValues: {
+      username: "",
+      password: "",
+    },
   });
   const [loginMessage, setLoginMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((preData) => ({
-      ...preData,
-      [name]: value,
-    }));
-  };
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+
+  const onSubmit = async (formData) => {
     try {
       const res = await axios.post(`${API_BASE}/admin/signin`, formData);
       const { token, expired } = res.data;
@@ -52,7 +53,11 @@ function Login() {
         <div className="row justify-content-center">
           <h1 className="h3 mb-3 font-weight-normal">請先登入</h1>
           <div className="col-8">
-            <form id="form" className="form-signin" onSubmit={handleSubmit}>
+            <form
+              id="form"
+              className="form-signin"
+              onSubmit={handleSubmit(onSubmit)}
+            >
               <div className="form-floating mb-3">
                 <input
                   type="email"
@@ -60,12 +65,19 @@ function Login() {
                   id="username"
                   name="username"
                   placeholder="name@example.com"
-                  value={formData.username}
-                  onChange={handleInputChange}
-                  required
+                  {...register("username", {
+                    required: "請輸入 Email",
+                    pattern: {
+                      value: /^\S+@\S+$/i,
+                      message: "Email 格式不正確",
+                    },
+                  })}
                   autoFocus
                 />
                 <label htmlFor="username">Email address</label>
+                {errors.username && (
+                  <p className="text-danger">{errors.username.message}</p>
+                )}
               </div>
               <div className="form-floating">
                 <input
@@ -74,11 +86,18 @@ function Login() {
                   id="password"
                   name="password"
                   placeholder="Password"
-                  value={formData.password}
-                  onChange={handleInputChange}
-                  required
+                  {...register("password", {
+                    required: "請輸入密碼",
+                    minLength: {
+                      value: 6,
+                      message: "密碼最少需 6 碼",
+                    },
+                  })}
                 />
                 <label htmlFor="password">Password</label>
+                {errors.password && (
+                  <p className="text-danger">{errors.password.message}</p>
+                )}
               </div>
               <button
                 className="btn btn-lg btn-primary w-100 mt-3"
