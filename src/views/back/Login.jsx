@@ -23,7 +23,7 @@ function Login() {
     try {
       const res = await axios.post(`${API_BASE}/admin/signin`, formData);
       const { token, expired } = res.data;
-      document.cookie = `hexW2Token=${token}; expires=${new Date(expired)}`;
+      document.cookie = `hexW2Token=${token}; expires=${new Date(expired)}; path=/hex-2025-react-week6;`;
       axios.defaults.headers.common["Authorization"] = token;
       setIsSuccess(true);
       setLoginMessage("登入成功");

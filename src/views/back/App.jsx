@@ -108,6 +108,12 @@ function App() {
     productModalRef.current.hide();
   };
 
+  const logout = async () => {
+    axios.post(`${API_BASE}/logout`);
+    document.cookie = "hexW2Token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/hex-2025-react-week6;";
+    navigate('/login');
+  }
+
   return (
     <>
       <div className="container">
@@ -120,7 +126,7 @@ function App() {
           </button>
           <button
           className="btn btn-outline-primary"
-          onClick={() => navigate("/login")}
+          onClick={() => logout()}
         >
           登出
         </button>
