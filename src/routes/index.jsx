@@ -7,6 +7,7 @@ import Cart from "../views/front/Cart";
 import FrontNotFound from "../views/front/FrontNotFound";
 import Login from "../views/back/Login";
 import AdminProducts from "../views/back/AdminProducts";
+import CheckOut from "../views/front/CheckOut";
 
 export const router = createHashRouter([
     {
@@ -28,6 +29,10 @@ export const router = createHashRouter([
             {
                 path: 'cart',
                 element: <Cart />
+            },
+            {
+                path: 'checkout',
+                element: <CheckOut />
             },
         ]
     }, {

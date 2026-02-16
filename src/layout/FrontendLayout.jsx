@@ -39,6 +39,11 @@ function FrontendLayout() {
                 </NavLink>
               </li>
               <li className="nav-item">
+                <NavLink className="nav-link" to="/checkout" onClick={closeMenu}>
+                  結帳頁面
+                </NavLink>
+              </li>
+              <li className="nav-item">
                 <NavLink className="nav-link" to="/login" onClick={closeMenu}>
                   前往後台
                 </NavLink>

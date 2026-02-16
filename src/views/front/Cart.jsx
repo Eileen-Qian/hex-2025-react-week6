@@ -4,6 +4,8 @@ const API_PATH = import.meta.env.VITE_API_PATH;
 
 import { useEffect, useState } from "react";
 import { Oval } from "react-loader-spinner";
+import { NavLink } from "react-router";
+
 
 const fetchCart = async () => {
   const res = await axios.get(`${API_BASE}/api/${API_PATH}/cart`);
@@ -70,6 +72,11 @@ function Cart() {
   return (
     <div className="container mt-5">
       <h2 className="mb-4">購物車</h2>
+      <div className="d-flex justify-content-end">
+        <NavLink className="nav-link" to="/checkout">
+          <button className="btn btn-primary">前往結帳</button>
+        </NavLink>
+      </div>
       <table className="table align-middle">
         <thead>
           <tr>
