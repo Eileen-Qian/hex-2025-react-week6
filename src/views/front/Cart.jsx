@@ -66,7 +66,14 @@ function Cart() {
   if (!cart) return <p className="text-center fs-2 mt-5">載入中...</p>;
 
   if (cart.carts.length === 0) {
-    return <p className="text-center fs-4 mt-5">購物車是空的</p>;
+    return (
+      <>
+        <p className="text-center fs-4 mt-5">購物車是空的</p>
+        <NavLink className="nav-link" to="/products">
+          <button className="btn btn-primary">前往選購</button>
+        </NavLink>
+      </>
+    );
   }
 
   return (
