@@ -27,7 +27,7 @@ const INITIAL_TEMPLATE_DATA = {
   shipping: []
 };
 
-function App() {
+function AdminProducts() {
   const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
@@ -208,4 +208,4 @@ function App() {
   );
 }
 
-export default App;
+export default AdminProducts;
