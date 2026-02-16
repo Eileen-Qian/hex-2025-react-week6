@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import axios from "axios";
 import { useForm } from "react-hook-form";
+import { ThreeDots } from "react-loader-spinner";
+
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 function Login() {
@@ -17,10 +19,12 @@ function Login() {
       password: "",
     },
   });
+  const [isLoading, setIsLoading] = useState(false);
   const [loginMessage, setLoginMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
   const onSubmit = async (formData) => {
+    setIsLoading(true);
     try {
       const res = await axios.post(`${API_BASE}/admin/signin`, formData);
       const { token, expired } = res.data;
@@ -38,6 +42,7 @@ function Login() {
     } finally {
       setTimeout(() => {
         setLoginMessage("");
+        setIsLoading(false);
       }, 1000);
     }
   };
@@ -103,7 +108,19 @@ function Login() {
                 className="btn btn-lg btn-primary w-100 mt-3"
                 type="submit"
               >
-                登入
+                {isLoading ? (
+                  <ThreeDots
+                    visible={true}
+                    height="30"
+                    width="80"
+                    color="#fff"
+                    radius="9"
+                    ariaLabel="three-dots-loading"
+                    wrapperStyle={{ display: "flex", justifyContent: "center" }}
+                  />
+                ) : (
+                  "登入"
+                )}
               </button>
             </form>
             {loginMessage && (
