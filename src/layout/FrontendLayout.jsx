@@ -33,6 +33,11 @@ function FrontendLayout() {
                   購物車
                 </NavLink>
               </li>
+              <li className="nav-item">
+                <NavLink className="nav-link" to="/login">
+                  前往後台
+                </NavLink>
+              </li>
             </ul>
           </div>
         </div>

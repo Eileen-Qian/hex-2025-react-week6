@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import axios from "axios";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
-function Login({ getProducts, setIsAuth, isAuth }) {
+function Login() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     username: "",
     password: "",
   });
   const [loginMessage, setLoginMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((preData) => ({
@@ -18,18 +21,19 @@ function Login({ getProducts, setIsAuth, isAuth }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${API_BASE}/admin/signin`, formData);        
+      const res = await axios.post(`${API_BASE}/admin/signin`, formData);
       const { token, expired } = res.data;
       document.cookie = `hexW2Token=${token}; expires=${new Date(expired)}`;
       axios.defaults.headers.common["Authorization"] = token;
-      setIsAuth(true);
+      setIsSuccess(true);
       setLoginMessage("登入成功");
-      getProducts();
+      setTimeout(() => {
+        navigate("/admin");
+      }, 500);
     } catch (error) {
       console.error(error);
-      setIsAuth(false);
+      setIsSuccess(false);
       setLoginMessage(error?.response.data?.message);
-      console.log(error);
     } finally {
       setTimeout(() => {
         setLoginMessage("");
@@ -39,6 +43,12 @@ function Login({ getProducts, setIsAuth, isAuth }) {
   return (
     <>
       <div className="container login">
+        <button
+          className="btn btn-outline-primary"
+          onClick={() => navigate("/")}
+        >
+          回前台
+        </button>
         <div className="row justify-content-center">
           <h1 className="h3 mb-3 font-weight-normal">請先登入</h1>
           <div className="col-8">
@@ -79,8 +89,8 @@ function Login({ getProducts, setIsAuth, isAuth }) {
             </form>
             {loginMessage && (
               <p
-                className={`h3 mt-3 
-                  ${isAuth ? "text-success" : "text-danger"}`}
+                className={`h3 mt-3
+                  ${isSuccess ? "text-success" : "text-danger"}`}
               >
                 {loginMessage}
               </p>
