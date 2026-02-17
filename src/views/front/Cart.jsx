@@ -5,6 +5,7 @@ const API_PATH = import.meta.env.VITE_API_PATH;
 import { useEffect, useState } from "react";
 import { Oval } from "react-loader-spinner";
 import { NavLink } from "react-router";
+import { currency } from "../../utils/currency";
 
 
 const fetchCart = async () => {
@@ -161,7 +162,7 @@ function Cart() {
                   </button>
                 </div>
               </td>
-              <td>NT$ {item.total}</td>
+              <td>NT$ {currency(item.total)}</td>
               <td>
                 <button
                   className="btn btn-outline-danger btn-sm"
@@ -190,7 +191,7 @@ function Cart() {
               總計
             </td>
             <td colSpan="2" className="fw-bold">
-              NT$ {cart.final_total}
+              NT$ {currency(cart.final_total)}
             </td>
           </tr>
         </tfoot>

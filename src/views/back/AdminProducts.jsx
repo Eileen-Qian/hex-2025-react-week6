@@ -11,6 +11,7 @@ const API_PATH = import.meta.env.VITE_API_PATH;
 
 import ProductModal from "../../components/ProductModal";
 import Pagination from "../../components/Pagination";
+import { currency } from "../../utils/currency";
 
 const INITIAL_TEMPLATE_DATA = {
   id: "",
@@ -157,13 +158,10 @@ function AdminProducts() {
                 <td>{product.category}</td>
                 <td>{product.title}</td>
                 <td>
-                  {String(product.origin_price).replace(
-                    /(\d)(?=(\d{3})+$)/g,
-                    "$1,",
-                  )}
+                  {currency(product.origin_price)}
                 </td>
                 <td>
-                  {String(product.price).replace(/(\d)(?=(\d{3})+$)/g, "$1,")}
+                  {currency(product.price)}
                 </td>
                 <td className={product.is_enabled ? "text-success" : ""}>
                   {product.is_enabled ? "啟用" : "未啟用"}

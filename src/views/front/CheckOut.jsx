@@ -7,6 +7,7 @@ import { NavLink, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { ThreeDots } from "react-loader-spinner";
 import { emailValidatoin, taiwanPhoneValidation } from "../../utils/validation";
+import { currency } from "../../utils/currency";
 
 const fetchCart = async () => {
   const res = await axios.get(`${API_BASE}/api/${API_PATH}/cart`);
@@ -119,7 +120,7 @@ function CheckOut() {
                 <td>
                   <span className="fs-3 text-primary">{item.qty}</span>
                 </td>
-                <td>NT$ {item.total}</td>
+                <td>NT$ {currency(item.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -134,7 +135,7 @@ function CheckOut() {
               總計
             </td>
             <td style={{ width: "200px" }} className="text-end fw-bold">
-              NT$ {cart.final_total}
+              NT$ {currency(cart.final_total)}
             </td>
           </tr>
         </tfoot>
