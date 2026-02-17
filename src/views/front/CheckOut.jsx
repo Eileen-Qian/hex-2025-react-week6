@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { ThreeDots } from "react-loader-spinner";
+import { emailValidatoin, taiwanPhoneValidation } from "../../utils/validation";
 
 const fetchCart = async () => {
   const res = await axios.get(`${API_BASE}/api/${API_PATH}/cart`);
@@ -64,14 +65,7 @@ function CheckOut() {
     }
   };
 
-  const phonePattern = /^09\d{8}$/;
-  const taiwanPhoneValidation = {
-    required: "請輸入手機號碼",
-    pattern: {
-      value: phonePattern,
-      message: "請輸入正確的台灣手機號碼格式 (09xxxxxxxx)",
-    },
-  };
+
 
   if (!cart) return <p className="text-center fs-2 mt-5">載入中...</p>;
 
@@ -157,13 +151,7 @@ function CheckOut() {
               type="email"
               className="form-control"
               placeholder="請輸入 Email"
-              {...register("email", {
-                required: "請輸入 Email",
-                pattern: {
-                  value: /^\S+@\S+$/i,
-                  message: "Email 格式不正確",
-                },
-              })}
+              {...register("email", emailValidatoin)}
             />
             {errors.email && (
               <p className="text-danger">{errors?.email.message}</p>

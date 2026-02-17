@@ -4,6 +4,8 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { ThreeDots } from "react-loader-spinner";
 
+import { emailValidatoin, passwordValidation } from "../../utils/validation";
+
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 function Login() {
@@ -70,13 +72,7 @@ function Login() {
                   id="username"
                   name="username"
                   placeholder="name@example.com"
-                  {...register("username", {
-                    required: "請輸入 Email",
-                    pattern: {
-                      value: /^\S+@\S+$/i,
-                      message: "Email 格式不正確",
-                    },
-                  })}
+                  {...register("username", emailValidatoin)}
                   autoFocus
                 />
                 <label htmlFor="username">Email address</label>
@@ -91,13 +87,7 @@ function Login() {
                   id="password"
                   name="password"
                   placeholder="Password"
-                  {...register("password", {
-                    required: "請輸入密碼",
-                    minLength: {
-                      value: 6,
-                      message: "密碼最少需 6 碼",
-                    },
-                  })}
+                  {...register("password", passwordValidation)}
                 />
                 <label htmlFor="password">Password</label>
                 {errors.password && (
