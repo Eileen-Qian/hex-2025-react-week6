@@ -3,7 +3,9 @@ const API_BASE = import.meta.env.VITE_API_BASE;
 const API_PATH = import.meta.env.VITE_API_PATH;
 
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
+import { useForm } from "react-hook-form";
+import { ThreeDots } from "react-loader-spinner";
 
 const fetchCart = async () => {
   const res = await axios.get(`${API_BASE}/api/${API_PATH}/cart`);
@@ -11,7 +13,9 @@ const fetchCart = async () => {
 };
 
 function CheckOut() {
+  const navigate = useNavigate();
   const [cart, setCart] = useState(null);
+  const [isChecking, setIsChecking] = useState(null);
 
   useEffect(() => {
     const init = async () => {
@@ -24,6 +28,50 @@ function CheckOut() {
     };
     init();
   }, []);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    mode: "onChange",
+    defaultValues: {
+      email: "",
+      name: "",
+      tel: "",
+      address: "",
+    },
+  });
+
+  const onSubmit = async (formData) => {
+    const { message, ...user } = formData;
+    const data = {
+      user,
+      message,
+    };
+    setIsChecking(true);
+    try {
+      const res = await axios.post(`${API_BASE}/api/${API_PATH}/order`, {
+        data,
+      });
+      fetchCart();
+      alert(res.data.message);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      navigate("/products");
+      setIsChecking(null);
+    }
+  };
+
+  const phonePattern = /^09\d{8}$/;
+  const taiwanPhoneValidation = {
+    required: "請輸入手機號碼",
+    pattern: {
+      value: phonePattern,
+      message: "請輸入正確的台灣手機號碼格式 (09xxxxxxxx)",
+    },
+  };
 
   if (!cart) return <p className="text-center fs-2 mt-5">載入中...</p>;
 
@@ -97,6 +145,115 @@ function CheckOut() {
           </tr>
         </tfoot>
       </table>
+      <div className="my-5 row justify-content-center">
+        <form className="col-md-6" onSubmit={handleSubmit(onSubmit)}>
+          <div className="mb-3">
+            <label htmlFor="email" className="form-label">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              className="form-control"
+              placeholder="請輸入 Email"
+              {...register("email", {
+                required: "請輸入 Email",
+                pattern: {
+                  value: /^\S+@\S+$/i,
+                  message: "Email 格式不正確",
+                },
+              })}
+            />
+            {errors.email && (
+              <p className="text-danger">{errors?.email.message}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="name" className="form-label">
+              收件人姓名
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              className="form-control"
+              placeholder="請輸入姓名"
+              {...register("name", {
+                required: "請輸入 收件人姓名",
+              })}
+            />
+            {errors.name && (
+              <p className="text-danger">{errors?.name.message}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="tel" className="form-label">
+              收件人電話
+            </label>
+            <input
+              id="tel"
+              name="tel"
+              type="tel"
+              className="form-control"
+              placeholder="請輸入電話"
+              {...register("tel", taiwanPhoneValidation)}
+            />
+            {errors.tel && <p className="text-danger">{errors?.tel.message}</p>}
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="address" className="form-label">
+              收件人地址
+            </label>
+            <input
+              id="address"
+              name="address"
+              type="text"
+              className="form-control"
+              placeholder="請輸入地址"
+              {...register("address", {
+                required: "請輸入 收件人地址",
+              })}
+            />
+            {errors.address && (
+              <p className="text-danger">{errors?.address.message}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="message" className="form-label">
+              留言
+            </label>
+            <textarea
+              id="message"
+              className="form-control"
+              cols="30"
+              rows="10"
+              {...register("message")}
+            ></textarea>
+          </div>
+          <div className="text-end">
+            <button type="submit" className="btn btn-primary w-100">
+              {isChecking ? (
+                <ThreeDots
+                  visible={true}
+                  height="30"
+                  width="80"
+                  color="#fff"
+                  radius="9"
+                  ariaLabel="three-dots-loading"
+                  wrapperStyle={{ display: "flex", justifyContent: "center" }}
+                />
+              ) : (
+                "送出訂單"
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
